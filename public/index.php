@@ -1,18 +1,17 @@
 <?php
 
 declare(strict_types=1);
-use Smarty\Smarty;
+
+use App\Core\Config;
+use App\Core\Router;
 
 const BASE_PATH = __DIR__ . '/..';
 
 require BASE_PATH . '/vendor/autoload.php';
 
-$smarty = new Smarty();
+Config::load(BASE_PATH . '/.env');
 
-$smarty->setTemplateDir(BASE_PATH . '/templates/');
-$smarty->setCompileDir(BASE_PATH . '/var/smarty/compile');
-$smarty->setCacheDir(BASE_PATH . '/var/smarty/cache');
+/** @var Router $router */
+$router = require BASE_PATH . '/src/routes.php';
 
-$smarty->assign('name', 'Ned');
-$smarty->display('index.tpl');
-?>
+$router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/');

@@ -1,0 +1,13 @@
+{
+  "name": "ah-blog",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "css": "sass assets/scss/app.scss public/assets/css/app.css --style=expanded --no-source-map",
+    "css:watch": "sass --watch assets/scss/app.scss public/assets/css/app.css --no-source-map",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

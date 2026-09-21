@@ -47,4 +47,24 @@ final class CategoryRepository extends Repository
         return array_values($categories);
     }
 
+    public function findBySlug(string $slug): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM categories WHERE slug = :slug');
+        $stmt->execute(['slug' => $slug]);
+
+        return $stmt->fetch() ?: null;
+    }
+
+    public function findByArticle(int $articleId): array
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT c.* FROM categories c
+             JOIN article_category ac ON ac.category_id = c.id
+             WHERE ac.article_id = :article_id
+             ORDER BY c.name'
+        );
+        $stmt->execute(['article_id' => $articleId]);
+
+        return $stmt->fetchAll();
+    }
 }

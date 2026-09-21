@@ -67,10 +67,11 @@ final class ArticleRepository extends Repository
 
         return $stmt->fetchAll();
     }
-
-    public function incrementViews(int $id): void
+    public function incrementViews(string $slug): bool
     {
-        $stmt = $this->pdo->prepare('UPDATE articles SET views = views + 1 WHERE id = :id');
-        $stmt->execute(['id' => $id]);
+        $stmt = $this->pdo->prepare('UPDATE articles SET views = views + 1 WHERE slug = :slug');
+        $stmt->execute(['slug' => $slug]);
+
+        return $stmt->rowCount() > 0;
     }
 }

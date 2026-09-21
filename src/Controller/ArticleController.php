@@ -12,23 +12,24 @@ use App\Repository\CategoryRepository;
 final class ArticleController
 {
     private const SIMILAR_LIMIT = 3;
+    private const CACHE_LIFETIME = 300;
 
     public function show(string $slug): void
     {
         $articleRepository = new ArticleRepository();
 
-        $article = $articleRepository->findBySlug($slug);
-        if ($article === null) {
+        if (!$articleRepository->incrementViews($slug)) {
             throw new NotFoundException();
         }
 
-        $articleRepository->incrementViews((int) $article['id']);
-        $article['views']++;
+        View::renderCached('article.tpl', "article|{$slug}", self::CACHE_LIFETIME, static function () use ($articleRepository, $slug): array {
+            $article = $articleRepository->findBySlug($slug);
 
-        View::render('article.tpl', [
-            'article'    => $article,
-            'categories' => (new CategoryRepository())->findByArticle((int) $article['id']),
-            'similar'    => $articleRepository->findSimilar((int) $article['id'], self::SIMILAR_LIMIT),
-        ]);
+            return [
+                'article'    => $article,
+                'categories' => (new CategoryRepository())->findByArticle((int) $article['id']),
+                'similar'    => $articleRepository->findSimilar((int) $article['id'], self::SIMILAR_LIMIT),
+            ];
+        });
     }
 }

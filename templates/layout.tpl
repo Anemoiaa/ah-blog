@@ -10,13 +10,8 @@
 <header class="header">
     <div class="container">
         <a class="header__logo" href="/">Блог</a>
-        {categories}
-        <nav class="header__nav">
-            {foreach $menuCategories as $menuCategory}
-                <a class="header__link{if isset($activeCategory) && $activeCategory == $menuCategory.slug} header__link--active{/if}"
-                   href="/category/{$menuCategory.slug|escape:'url'}">{$menuCategory.name|escape}</a>
-            {/foreach}
-        </nav>
+        {$activeCategory = $activeCategory|default:''}
+        {include file="partials/menu.tpl" caching cache_lifetime=3600 cache_id="menu|{$activeCategory|default:'none'}"}
     </div>
 </header>
 <main class="container">

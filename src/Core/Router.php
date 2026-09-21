@@ -44,7 +44,11 @@ final class Router
                     throw new RuntimeException("Method {$controller}::{$methodName} not found");
                 }
 
-                call_user_func_array([$controllerInstance, $methodName], $params);
+                try {
+                    call_user_func_array([$controllerInstance, $methodName], $params);
+                } catch (NotFoundException) {
+                    $this->notFound();
+                }
 
                 return;
             }

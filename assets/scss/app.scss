@@ -45,6 +45,25 @@ a {
     font-size: 22px;
     font-weight: 700;
   }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  &__link {
+    color: $muted;
+
+    &:hover,
+    &--active {
+      color: $accent;
+    }
+
+    &--active {
+      font-weight: 600;
+    }
+  }
 }
 
 .category {

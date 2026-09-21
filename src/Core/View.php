@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+use App\Repository\CategoryRepository;
 use Smarty\Smarty;
+use Smarty\Template;
 
 final class View
 {
@@ -30,6 +32,16 @@ final class View
         $smarty->setTemplateDir(BASE_PATH . '/templates/');
         $smarty->setCompileDir(BASE_PATH . '/var/smarty/compile');
         $smarty->setCacheDir(BASE_PATH . '/var/smarty/cache');
+
+        $smarty->registerPlugin(
+            Smarty::PLUGIN_FUNCTION,
+            'categories',
+            static function (array $params, Template $template): string {
+                $template->assign('menuCategories', (new CategoryRepository())->all());
+
+                return '';
+            },
+        );
 
         return self::$smarty = $smarty;
     }

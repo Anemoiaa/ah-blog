@@ -10,6 +10,14 @@ use PDO;
 
 final class ArticleRepository extends Repository
 {
+    public function findBySlug(string $slug): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM articles WHERE slug = :slug');
+        $stmt->execute(['slug' => $slug]);
+
+        return $stmt->fetch() ?: null;
+    }
+
     public function paginateByCategory(int $categoryId, ArticleSort $sort, int $page, int $perPage): Paginator
     {
         $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM article_category WHERE category_id = :category_id');
@@ -37,5 +45,32 @@ final class ArticleRepository extends Repository
         $stmt->execute();
 
         return new Paginator($stmt->fetchAll(), $total, $page, $perPage);
+    }
+
+    public function findSimilar(int $articleId, int $limit): array
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT a.id, a.slug, a.title, a.description, a.image, a.views, a.published_at
+             FROM articles a
+             LEFT JOIN article_category ac
+                    ON ac.article_id = a.id
+                   AND ac.category_id IN (SELECT category_id FROM article_category WHERE article_id = :article_id)
+             WHERE a.id <> :exclude_id
+             GROUP BY a.id
+             ORDER BY COUNT(ac.category_id) DESC, a.published_at DESC, a.id DESC
+             LIMIT :limit'
+        );
+        $stmt->bindValue('article_id', $articleId, PDO::PARAM_INT);
+        $stmt->bindValue('exclude_id', $articleId, PDO::PARAM_INT);
+        $stmt->bindValue('limit', $limit, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
+
+    public function incrementViews(int $id): void
+    {
+        $stmt = $this->pdo->prepare('UPDATE articles SET views = views + 1 WHERE id = :id');
+        $stmt->execute(['id' => $id]);
     }
 }

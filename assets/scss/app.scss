@@ -200,3 +200,73 @@ a {
     }
   }
 }
+
+.article {
+  max-width: 760px;
+  margin: 0 auto 56px;
+
+  &__categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  &__category {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba($accent, 0.08);
+    color: $accent;
+    font-size: 14px;
+
+    &:hover {
+      background: rgba($accent, 0.16);
+    }
+  }
+
+  &__title {
+    margin: 0 0 8px;
+    font-size: 34px;
+    line-height: 1.2;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 12px;
+    color: $muted;
+    font-size: 14px;
+  }
+
+  &__lead {
+    margin: 16px 0 0;
+    font-size: 19px;
+    color: $muted;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    margin: 24px 0;
+    border-radius: 8px;
+  }
+
+  &__body {
+    font-size: 17px;
+    line-height: 1.7;
+
+    p {
+      margin: 0 0 1em;
+    }
+  }
+}
+
+.similar {
+  margin-bottom: 48px;
+  padding-top: 32px;
+  border-top: 1px solid $border;
+
+  &__title {
+    margin: 0 0 16px;
+    font-size: 24px;
+  }
+}
